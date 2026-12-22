@@ -162,9 +162,8 @@ footer .wrap{padding-block:20px 28px}
     <section>
       <h2 data-t="contact"></h2>
       <div class="grid">
-        <div class="field"><label for="requester" data-t="requester"></label><input id="requester" maxlength="80" autocomplete="name"><div class="err" id="requester-e"></div></div>
+        <div class="field"><label for="agent" data-t="agent"></label><input id="agent" maxlength="80" autocomplete="name"><div class="err" id="agent-e"></div></div>
         <div class="field"><label for="email" data-t="email"></label><input id="email" type="email" inputmode="email" class="ltr" maxlength="120" autocomplete="email" placeholder="name@example.com"><div class="err" id="email-e"></div></div>
-        <div class="field"><label for="agent" data-t="agent"></label><input id="agent" maxlength="80" autocomplete="off"><div class="err" id="agent-e"></div></div>
         <div class="field wide"><label for="notes"><span data-t="notes"></span> <span class="opt" data-t="optional"></span></label><textarea id="notes" maxlength="1000"></textarea></div>
       </div>
       <div class="trap" aria-hidden="true"><label>Leave empty<input id="hp_field" tabindex="-1" autocomplete="off"></label></div>
@@ -206,7 +205,7 @@ he:{other:'English',title:'בקשת שדרוג לשגריר',intro:'הגשת ב�
 unset:'הטופס עדיין לא מחובר למערכת, ולכן אי אפשר לשלוח בקשות. יש להזין את כתובת Google Apps Script בראש הקובץ index.html.',
 booking:'פרטי ההזמנה',ambassador:'שם השגריר באנגלית, כפי שמופיע בכרטיס',nameHint:'\u2066Nadav Goren\u2069 או \u2066Goren/NadavDror\u2069',pnr:'מספר הזמנה (PNR)',
 flights:'מקטעי הטיסה',seg:'מקטע',from:'מוצא',to:'יעד',flight:'מספר טיסה',date:'תאריך',add:'הוספת מקטע טיסה',remove:'הסרת המקטע',
-contact:'פרטי מגיש הבקשה',requester:'שם מלא',email:'כתובת מייל',agent:'שם הסוכן המטפל',notes:'הערות נוספות',optional:'(לא חובה)',
+contact:'פרטי הסוכן המטפל',email:'כתובת מייל',agent:'שם הסוכן המטפל',notes:'הערות נוספות',optional:'(לא חובה)',
 summary:'סיכום הבקשה',sAmbassador:'שגריר',sPnr:'מספר הזמנה',empty:'טרם מולא',
 notice:'הגשת הבקשה אינה מהווה אישור לשדרוג. השדרוג כפוף לזמינות מקומות, למדיניות חברת התעופה ולאישורה.',
 agree:'הפרטים שמסרתי נכונים, וידוע לי שהשדרוג אינו מובטח.',send:'שליחת הבקשה',sending:'הבקשה נשלחת. נא לא לסגור את העמוד.',
@@ -219,7 +218,7 @@ en:{other:'עברית',title:'Ambassador upgrade request',intro:'Request a space
 unset:'This form is not connected yet, so requests cannot be sent. Add the Google Apps Script URL at the top of index.html.',
 booking:'Booking details',ambassador:'Ambassador’s name in English, as shown on the ticket',nameHint:'Nadav Goren or Goren/NadavDror',pnr:'Booking reference (PNR)',
 flights:'Flight segments',seg:'Segment',from:'From',to:'To',flight:'Flight number',date:'Date',add:'Add flight segment',remove:'Remove segment',
-contact:'Your details',requester:'Full name',email:'Email address',agent:'Handling agent name',notes:'Additional notes',optional:'(optional)',
+contact:'Handling agent',email:'Email address',agent:'Handling agent name',notes:'Additional notes',optional:'(optional)',
 summary:'Request summary',sAmbassador:'Ambassador',sPnr:'Booking reference',empty:'Not filled in',
 notice:'Submitting this request does not constitute approval of an upgrade. Upgrades are subject to seat availability, airline policy and the airline’s approval.',
 agree:'The details I have given are correct, and I understand the upgrade is not guaranteed.',send:'Send request',sending:'Sending your request. Please keep this page open.',
@@ -295,7 +294,7 @@ function check(id){
   else if(k==='email'&&!/^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(v))r='e_email';
   if(r)errs[id]=r;else delete errs[id]; return !r;
 }
-const ids=()=>['ambassador','pnr',...segEls().flatMap(s=>['from','to','flight','date'].map(k=>k+s.dataset.i)),'requester','email','agent','agree'];
+const ids=()=>['ambassador','pnr',...segEls().flatMap(s=>['from','to','flight','date'].map(k=>k+s.dataset.i)),'agent','email','agree'];
 
 $('form').addEventListener('input',e=>{if(errs[e.target.id]){check(e.target.id);if(statusKey==='fix'&&!Object.keys(errs).length)statusKey='';render()}else summary()});
 $('form').addEventListener('focusout',e=>{const id=e.target.id;if(ids().includes(id)&&id!=='agree'&&e.target.value.trim()){check(id);
@@ -310,7 +309,7 @@ $('form').onsubmit=async e=>{
   const bad=ids().filter(id=>!check(id));
   if(bad.length){statusKey='fix';render();$(bad[0]).focus();return}
   const data={token,lang,ambassador:person(),pnr:val('pnr').toUpperCase(),
-    segments:segData().map(({i,...s})=>s),requester:val('requester'),email:val('email'),agent:val('agent'),notes:$('notes').value.trim(),agree:true,website:$('hp_field').value};
+    segments:segData().map(({i,...s})=>s),requester:val('agent'),email:val('email'),agent:val('agent'),notes:$('notes').value.trim(),agree:true,website:$('hp_field').value};
   busy=true;statusKey='sending';render();
   const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),60000);
   try{
@@ -324,7 +323,7 @@ $('form').onsubmit=async e=>{
   if(result){scrollTo(0,0);$('receipt-h').focus({preventScroll:true})}
 };
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(result.reference);$('copy').textContent=t('copied');setTimeout(()=>$('copy').textContent=t('copy'),1800)}catch(_){getSelection().selectAllChildren($('ref'))}};
-$('again').onclick=()=>{const who=$('requester').value,mail=$('email').value,agent=$('agent').value;$('form').reset();$('agent').value=agent;$('requester').value=who;$('email').value=mail;
+$('again').onclick=()=>{const mail=$('email').value,agent=$('agent').value;$('form').reset();$('agent').value=agent;$('email').value=mail;
   $('segs').replaceChildren();Object.keys(errs).forEach(k=>delete errs[k]);token=newToken();result=null;$('receipt').hidden=true;$('form').hidden=false;addSeg();scrollTo(0,0);$('ambassador').focus({preventScroll:true})};
 addSeg();
 </script>
