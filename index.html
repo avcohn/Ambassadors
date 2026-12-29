@@ -9,164 +9,182 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfXf6zyAUFURvPJn3Dk
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0f2742">
+<meta name="theme-color" content="#ffffff">
 <title>פורטל בקשות שירות לשגרירים</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f2742'/%3E%3Cpath d='M7 21h18M11 16h10M14 11h4' stroke='%23c9ab72' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23254B63'/%3E%3Cpath d='M7 21h18M11 16h10M14 11h4' stroke='%23c9d9e3' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0f2742;--navy-2:#1b3b5f;--gold:#c9ab72;--gold-ink:#7d6230;
-  --ink:#16283b;--muted:#566779;--line:#d5dde6;--field:#f4f7fa;--err:#a32a22;
-  --serif:"Frank Ruhl Libre","David Libre",David,"Times New Roman",serif;
-  --sans:Assistant,"Segoe UI",Arial,sans-serif;
+  --deep:#254B63;--deep-2:#315f7b;--sky:#729FBE;--sage:#83B5AA;--peach:#E9B49A;--cream:#f8f8f6;
+  --ink:#2b3f4d;--muted:#557084;--line:#e3eaee;--field:#f7fafb;--edge:#a9c1cf;--err:#a8433a;
+  --head:"Frank Ruhl Libre","David Libre",David,"Times New Roman",serif;--sans:Assistant,"Segoe UI",Arial,sans-serif;
+  --shadow:0 1px 2px rgba(37,75,99,.06),0 12px 32px -16px rgba(37,75,99,.2);color-scheme:light;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-text-size-adjust:100%}
 h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding-inline:28px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:28px}
 
 /* header */
-.bar .wrap{display:flex;align-items:center;gap:18px;min-height:76px}
+.bar{background:#fff}
+.bar .wrap{display:flex;align-items:center;gap:18px;min-height:78px}
 .bar img{height:44px;max-width:180px;object-fit:contain}
-.site{font:500 19px/1.25 var(--serif);color:var(--navy)}
-.lang{margin-inline-start:auto;flex:none;background:none;border:1px solid var(--line);border-radius:4px;padding:7px 16px;min-height:44px;font-weight:600}
-.lang:hover{border-color:var(--navy)}
-.hero{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
-.hero .wrap{padding-block:46px 44px}
-h1{font:500 clamp(34px,5vw,52px)/1.1 var(--serif);text-wrap:balance}
-.hero p{margin-top:14px;max-width:58ch;color:#d3deea;font-size:18px}
+.site{font:500 18px/1.3 var(--head);color:var(--deep)}
+.lang{margin-inline-start:auto;flex:none;background:#fff;border:1px solid var(--edge);border-radius:8px;padding:7px 18px;min-height:44px;font-weight:600;color:var(--deep)}
+.lang:hover{background:#eef5f8}
+.hero{position:relative;overflow:hidden;color:var(--deep);background:linear-gradient(180deg,#e9f0f4,#dde8ee);border-block:1px solid #cddbe3}
+.hero .wrap{position:relative;padding-block:50px 118px}
+h1{font:500 clamp(35px,5vw,54px)/1.12 var(--head);text-wrap:balance}
+.hero p{margin-top:14px;max-width:52ch;font-size:19px}
+.globe{position:absolute;top:-70px;inset-inline-end:max(-60px,calc(50% - 640px));width:460px;height:460px;opacity:.13}
+@media(max-width:760px){.globe{width:300px;height:300px;top:-30px;inset-inline-end:-120px}}
+.short .wrap{padding-block:38px 104px}
 
-.alert{background:#fff6e2;border-bottom:1px solid #ecd9ab;color:#614707;font-weight:600}
+.alert{background:#faf5ef;color:#553a24;font-weight:600}
 .alert .wrap{padding-block:12px}
 
 /* layout */
-form{display:grid;grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:auto 1fr;column-gap:56px;padding-block:44px 64px}
-.fields,.confirm{grid-column:1;min-width:0}
+main.wrap{position:relative;margin-top:-72px}
+#form{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto 1fr;column-gap:28px;padding-bottom:64px}
+.fields,.confirm{grid-column:1;min-width:0;background:#fff;box-shadow:var(--shadow);padding-inline:36px}
+.fields{border-radius:14px 14px 0 0;padding-top:34px}
+.confirm{border-radius:0 0 14px 14px;padding-block:8px 38px;clip-path:inset(0 -60px -80px)}
 .sheet{grid-column:2;grid-row:1/3;align-self:start;position:sticky;top:24px}
-section+section{margin-top:38px;padding-top:34px;border-top:1px solid var(--line)}
-h2{font:500 26px/1.2 var(--serif);color:var(--navy);margin-bottom:18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+section+section{margin-top:36px;padding-top:34px;border-top:1px solid var(--line)}
+h2{font:500 26px/1.25 var(--head);color:var(--deep);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .wide{grid-column:1/-1}
 .field{min-width:0}
-.field label{display:block;font-weight:600;font-size:16px;margin-bottom:6px}
+.field label{display:block;font-weight:600;font-size:16px;margin-bottom:7px}
 .opt{font-weight:400;color:var(--muted)}
 .must:after{content:" *";color:var(--err)}
 .legend,.lead{color:var(--muted)}.legend{margin-bottom:22px}.lead{margin:-8px 0 18px}
-
-/* service choice */
-.choices{display:grid;gap:10px}
-.choices label{display:flex;gap:12px;align-items:center;min-height:56px;padding:12px 16px;background:var(--field);border:1px solid #b9c6d3;border-radius:4px;font-weight:600;cursor:pointer}
-.choices label:hover{border-color:#8297ac}
-.choices label:has(:checked){border-color:var(--navy);background:#fff;box-shadow:inset 0 0 0 1px var(--navy)}
-.choices input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--navy)}
-.choices[aria-invalid=true]{background:none!important}.choices[aria-invalid=true] label{border-color:var(--err)}
-.caution{margin-top:18px;padding:18px 20px;background:#fff6e2;border:1px solid #e2c98d;border-inline-start:5px solid var(--gold);border-radius:4px;color:#4f3a06;font-weight:600}
-.caution .check{margin:12px 0 0;color:var(--ink)}
-input:not([type=checkbox],[type=radio]),textarea{width:100%;min-width:0;min-height:50px;background:var(--field);border:1px solid #b9c6d3;border-radius:4px;padding:11px 13px;-webkit-appearance:none;appearance:none}
-input::placeholder{color:#75869a}
-textarea{min-height:104px;resize:vertical;display:block}
-input:not([type=checkbox]):hover,textarea:hover{border-color:#8297ac}
-input:focus,textarea:focus{background:#fff}
+input:not([type=checkbox],[type=radio]),textarea{width:100%;min-width:0;min-height:52px;background:var(--field);border:1px solid var(--edge);border-radius:8px;padding:12px 16px;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:#6d8494}
+textarea{min-height:112px;resize:vertical;display:block}
+input:not([type=checkbox],[type=radio]):hover,textarea:hover{border-color:var(--sky)}
+input:not([type=checkbox],[type=radio]):focus,textarea:focus{background:#fff;border-color:var(--sky);outline:0;box-shadow:0 0 0 4px rgba(114,159,190,.35)}
 .ltr{direction:ltr;text-align:left}
 [dir=rtl] .ltr{text-align:right}
 .up{text-transform:uppercase}.up::placeholder{text-transform:none}
-[aria-invalid=true]{border-color:var(--err)!important;background:#fdf4f3!important}
+[aria-invalid=true]{border-color:var(--err)!important;background:#fdf5f3!important}
 .hint{color:var(--muted);font-size:15px;margin-top:5px}
 .err{color:var(--err);font-size:15px;font-weight:600;margin-top:5px}
 .err:empty{display:none}
 
-/* segments */
-.seg{display:grid;grid-template-columns:1fr 1fr 1.15fr 1.45fr;gap:8px 14px;padding-bottom:22px;margin-bottom:20px;border-bottom:1px solid var(--line)}
-.seg-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;min-height:44px}
-.seg-head h3{font:600 17px var(--sans)}
-.remove{background:none;border:0;color:var(--err);font-weight:600;min-height:44px;padding:0 6px}
-.remove:hover{text-decoration:underline}
-.add{background:#fff;border:1px solid var(--navy);color:var(--navy);border-radius:4px;font-weight:600;min-height:48px;padding:0 20px}
-.add:hover{background:var(--field)}
+/* service choice */
+.choices{display:grid;gap:12px}
+.choices label{display:flex;gap:14px;align-items:center;min-height:62px;padding:14px 20px;background:var(--field);border:1px solid var(--edge);border-radius:10px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+.choices label:hover{border-color:var(--sky);background:#f0f6f9}
+.choices label:has(:checked){border-color:var(--sage);background:#edf6f3;box-shadow:inset 0 0 0 1px var(--sage)}
+.choices input,.check input{width:23px;height:23px;flex:none;margin:0;accent-color:var(--deep)}
+.choices[aria-invalid=true]{background:none!important}.choices[aria-invalid=true] label{border-color:var(--err)}
+.caution{margin-top:18px;padding:20px 22px;background:#faf5ef;border-radius:10px;border:1px solid #e4d3c0;border-inline-start:4px solid #c99a72;color:#553a24;font-weight:600}
+.caution .check{margin:12px 0 0;color:var(--ink)}
 
-/* live request sheet */
-.sheet{background:var(--navy);color:#fff;padding:10px;border-radius:4px}
-.inner{border:1px solid var(--gold);padding:26px 24px 24px}
-.sheet h2{color:var(--gold);font-size:22px;margin-bottom:18px}
-.sheet dt{color:#a9bbce;font-size:15px}
-.sheet dd{font-weight:600;margin-bottom:14px;overflow-wrap:anywhere}
-.sheet .who{font:500 25px/1.2 var(--serif)}
-.sheet .sub{font-weight:400;color:#cfdbe7;font-size:15px}
-.sheet .none{color:#7f96ae;font-weight:400}
-.legs{list-style:none;border-top:1px solid #35506f;margin-top:4px}
+/* segments */
+.seg{display:grid;grid-template-columns:1fr 1fr 1.15fr 1.5fr;gap:8px 14px;padding:10px 20px 22px;margin-bottom:14px;background:#f2f7f8;border-radius:10px}
+.seg input:not([type=checkbox],[type=radio]){background:#fff;padding-inline:13px}
+.seg-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.seg-head h3{font:600 17px var(--sans);color:var(--deep)}
+.remove{background:none;border:0;color:var(--err);font-weight:600;min-height:44px;padding:0 6px;border-radius:10px}
+.remove:hover{text-decoration:underline}
+.add{background:#fff;border:1px solid var(--sky);color:var(--deep);border-radius:9px;font-weight:600;min-height:50px;padding:0 22px}
+.add:hover{background:#eef5f8}
+
+/* live summary */
+.inner{background:#fff;border-top:4px solid var(--deep);border-radius:14px;box-shadow:var(--shadow);padding:30px 28px 28px}
+.sheet h2{font-size:23px;padding-bottom:14px;border-bottom:1px solid #cddbe3}
+.sheet dt{color:var(--muted);font-size:15px}
+.sheet dd{font-weight:600;margin-bottom:13px;overflow-wrap:anywhere}
+.sheet .who{font:500 23px/1.3 var(--head);color:var(--deep)}
+.sheet .sub{font-weight:400;color:var(--muted);font-size:15px}
+.sheet .none{color:#6d8494;font-weight:400}
+.legs{list-style:none;border-top:1px solid #d9e4ea;margin-top:6px}
 .legs li{padding:16px 0 0}
-.leg{direction:ltr;display:flex;align-items:center;gap:12px;font:500 27px/1 var(--serif)}
-.leg i{flex:1;height:1px;background:var(--gold);position:relative}
-.leg i:after{content:"";position:absolute;right:0;top:-3.5px;border:4px solid transparent;border-left:7px solid var(--gold);border-right:0}
+.leg{direction:ltr;display:flex;align-items:center;gap:12px;font:500 24px/1.1 var(--head);color:var(--deep)}
+.leg i{flex:1;height:1px;border-radius:2px;background:var(--sky);position:relative}
+.leg i:after{content:"";position:absolute;right:-2px;top:-4.5px;border:5px solid transparent;border-left:8px solid var(--sky);border-right:0}
 .leg .none{font-weight:400}
-.leg-meta{display:flex;justify-content:space-between;direction:ltr;color:#cfdbe7;font-size:15px;margin-top:8px;min-height:23px}
+.leg-meta{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font-size:15px;margin-top:6px;min-height:24px}
 [dir=rtl] .leg,[dir=rtl] .leg-meta{direction:rtl}
-[dir=rtl] .leg i:after{right:auto;left:0;border:4px solid transparent;border-right:7px solid var(--gold);border-left:0}
+[dir=rtl] .leg i{background:var(--sky)}
+[dir=rtl] .leg i:after{right:auto;left:-2px;top:-4.5px;border:5px solid transparent;border-right:8px solid var(--sky);border-left:0}
 
 /* confirm */
-.confirm{margin-top:38px;padding-top:30px;border-top:1px solid var(--line)}
+.confirm:before{content:"";display:block;border-top:1px solid var(--line);margin:28px 0}
 .notice{max-width:68ch}
-.check{display:flex;gap:12px;align-items:flex-start;margin:20px 0 4px;padding:8px 0;font-weight:600;cursor:pointer}
-.check input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--navy)}
-.send{margin-top:16px;background:var(--navy);color:#fff;border:0;border-radius:4px;font-weight:700;font-size:18px;min-height:56px;padding:0 44px}
-.send:hover{background:var(--navy-2)}
+.check{display:flex;gap:12px;align-items:flex-start;margin:16px 0 4px;padding:8px 0;font-weight:600;cursor:pointer}
+.check input{margin-top:2px}
+.send{margin-top:16px;background:var(--deep);color:#fff;border:0;border-radius:10px;font-weight:700;font-size:18px;min-height:60px;padding:0 48px;transition:background .15s}
+.send:hover{background:var(--deep-2)}
 .send:disabled{opacity:.55;cursor:not-allowed}
 .status{margin-top:16px;font-weight:600;max-width:68ch}
-.status.bad{color:var(--err)}
+.status:empty{display:none}
+.status.bad{color:var(--err)}.status.good{color:#2a6f60}
 .trap{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
 
 /* receipt */
-.receipt{padding-block:52px 80px;max-width:760px}
+.receipt,.login,#settingsForm,#passwordForm,.logbox{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:38px 40px}
+.receipt{max-width:800px;margin-bottom:72px}
 .receipt h2{font-size:34px;margin-bottom:10px}
-.ref{margin:28px 0;padding:22px 0;border-block:1px solid var(--gold);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.ref span{display:block;color:var(--muted)}
-.ref b{font:500 clamp(25px,6vw,38px)/1.2 var(--serif);color:var(--navy);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.receipt h2:focus{outline:0}
+.ref{margin:26px 0;padding:24px 28px;background:#eaf1f5;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ref span{display:block;color:#466173}
+.ref b{font:500 clamp(24px,6vw,36px)/1.25 var(--head);color:var(--deep);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .receipt p+p{margin-top:10px}
-.warn{color:#7a5205;font-weight:600}
-.receipt .add{margin-top:28px}
-.pending{color:#8a4b00}
+.pending,.warn{color:#8f4f24}.warn{font-weight:600}
+.receipt>.add{margin-top:26px}
 
 /* admin */
-.admin{padding-block:44px 64px;max-width:760px}
-.login{display:block;max-width:380px;padding:0}
-.back{color:var(--navy);font-weight:600;display:inline-block;padding:10px 0}
+.admin{max-width:800px;padding-bottom:72px}
+.login{max-width:440px}
+.back{color:var(--deep);font-weight:600;display:inline-block;padding:10px 0}
 .login .back{margin-top:14px}
-.tools{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}
-#panel form{display:block;padding:0}
-#panel .caution{margin:0 0 30px}
-#panel #passwordForm,#panel>section{margin-top:44px;padding-top:34px;border-top:1px solid var(--line)}
-#settingsForm .send{margin-top:30px}
-.rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;max-width:520px;margin-bottom:14px}
-.rec .remove{margin-top:34px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:12px 14px 12px 24px;margin-bottom:22px}
+[dir=rtl] .tools{padding:12px 24px 12px 14px}
+#panel .caution{margin:0 0 22px}
+#passwordForm,.logbox{margin-top:22px}
+.logbox{border-top:0}
+#settingsForm .send{margin-top:28px}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;max-width:540px;margin-bottom:14px}
+.rec .remove{margin-top:38px}
 .half{max-width:calc(50% - 10px)}
-.status.good{color:#1c6b43}
 .log{list-style:none;margin:0;padding:0}
-.log li{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.log li{padding:13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.log li:first-child{border-top:0;padding-top:0}
 .log .when{color:var(--muted);font-size:15px}.log .what{font-weight:600}.log .chg{font-size:16px}
-.adminlink{color:#75869a;font-size:13px;letter-spacing:.06em;text-decoration:none;padding:8px 0}
-.adminlink:hover{color:var(--navy);text-decoration:underline}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
-footer .wrap{padding-block:20px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 
-@media(max-width:960px){
-  form{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-block:32px 48px}
-  .sheet{grid-column:1;grid-row:auto;position:static;margin-top:38px}
-  .confirm{border-top:0;margin-top:30px;padding-top:0}
+footer{color:var(--muted);font-size:15px}
+footer .wrap{padding-block:0 30px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.adminlink{color:#647c8b;font-size:13px;letter-spacing:.06em;text-decoration:none;padding:10px 0}
+.adminlink:hover{color:var(--deep);text-decoration:underline}
+
+@media(max-width:980px){
+  #form{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .sheet{grid-column:1;grid-row:auto;position:static;margin-block:22px}
+  .fields{border-radius:14px;padding-bottom:34px}
+  .confirm{border-radius:14px;padding-top:30px;clip-path:none}
+  .confirm:before{display:none}
 }
 @media(max-width:620px){
-  .wrap{padding-inline:18px}
+  .wrap{padding-inline:12px}.bar .wrap,.hero .wrap,footer .wrap{padding-inline:22px}
   .bar .wrap{gap:12px;min-height:66px}.bar img{height:34px;max-width:110px}.site{font-size:16px}
-  .hero .wrap{padding-block:32px}
+  .hero .wrap{padding-block:32px 104px}.hero p{font-size:17px}.short .wrap{padding-block:30px 100px}
+  .fields,.confirm{padding-inline:18px;border-radius:14px}.inner{border-radius:14px;padding:26px 22px}
+  .receipt,.login,#settingsForm,#passwordForm,.logbox{padding:26px 18px;border-radius:14px}
   .grid{grid-template-columns:minmax(0,1fr)}
-  .seg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .seg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-inline:14px}
+  .ref{padding:20px}
   .send{width:100%}.half{max-width:none}
 }
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -176,7 +194,9 @@ footer .wrap{padding-block:20px 28px;display:flex;justify-content:space-between;
   <div class="site" data-t="site"></div>
   <button type="button" class="lang" id="lang"></button>
 </div></header>
-<div class="hero"><div class="wrap"><h1 id="h1"></h1><p id="intro"></p></div></div>
+<div class="hero" id="hero">
+<svg class="globe" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#254B63" stroke-width="1.2"><circle cx="200" cy="200" r="190"/><ellipse cx="200" cy="200" rx="135" ry="190"/><ellipse cx="200" cy="200" rx="70" ry="190"/><path d="M200 10v380M10 200h380M36 105h328M36 295h328M97 40h206M97 360h206"/></g></svg>
+<div class="wrap"><h1 id="h1"></h1><p id="intro"></p></div></div>
 <div class="alert" id="unset" hidden><div class="wrap" data-t="unset"></div></div>
 
 <main class="wrap">
@@ -299,7 +319,7 @@ footer .wrap{padding-block:20px 28px;display:flex;justify-content:space-between;
         <div class="status" id="pwStatus" role="status" aria-live="polite"></div>
       </section>
     </form>
-    <section>
+    <section class="logbox">
       <h2 data-t="log"></h2>
       <ul class="log" id="log"></ul>
     </section>
@@ -320,11 +340,11 @@ caution:'שדרוג המחלקה הינו על בסיס מקום פנוי בלב
 flights:'מקטעי הטיסה',seg:'מקטע',from:'מוצא',to:'יעד',flight:'מספר טיסה',date:'תאריך',add:'הוספת מקטע טיסה',remove:'הסרת המקטע',notes:'הערות נוספות',optional:'(לא חובה)',
 summary:'סיכום הבקשה',sAmbassador:'שגריר',sPnr:'מספר הזמנה',sService:'סוג השירות',sCoordinator:'מתאם',sAgent:'סוכן מטפל',empty:'טרם מולא',
 notice:'הגשת הבקשה אינה מהווה אישור שלה. ההחלטה תישלח למתאם במייל.',agree:'הפרטים שמסרתי נכונים.',send:'שליחת הבקשה',sending:'הבקשה נשלחת. נא לא לסגור את העמוד.',
-done:'הבקשה התקבלה',doneText:'הבקשה נשמרה והועברה לבחינת הגורם המאשר. היא עדיין לא אושרה.',reference:'מספר אסמכתא',state:'סטטוס הבקשה:',pending:'ממתינה לאישור',copy:'העתקת האסמכתא',copied:'הועתק',again:'הגשת בקשה נוספת',
+done:'הבקשה נקלטה במערכת',doneText:'הבקשה נשמרה והועברה לבחינת הגורם המאשר. היא עדיין לא אושרה.',reference:'מספר אסמכתא',state:'סטטוס הבקשה:',pending:'ממתינה לאישור סמנכ"לית למינהל',copy:'העתקת האסמכתא',copied:'הועתק',again:'הגשת בקשה נוספת',
 mailOk:'אישור קליטה עם פרטי הבקשה נשלח אל ',mailBad:'הבקשה נשמרה, אבל אישור הקליטה לא נשלח אל {e}. יש לשמור את מספר האסמכתא.',apprBad:'הבקשה נשמרה, אבל ההודעה לגורם המאשר לא נשלחה. יש לפנות לאמסלם תיירות ולמסור את מספר האסמכתא.',
 privacy:'אין להזין בטופס מספרי דרכון או פרטי תשלום.',
 e_req:'שדה חובה',e_name:'יש להזין שם פרטי ושם משפחה באנגלית',e_pnr:'5 עד 8 אותיות באנגלית וספרות',e_iata:'קוד שדה תעופה בן 3 אותיות, למשל TLV',e_same:'היעד זהה למוצא',e_flight:'קוד חברה ומספר, למשל LY001',e_date:'יש לבחור תאריך',e_past:'התאריך כבר עבר',e_email:'כתובת המייל אינה תקינה',e_agree:'יש לאשר כדי לשלוח את הבקשה',e_service:'יש לבחור את סוג השירות',e_short:'יש להזין לפחות 2 תווים',e_link:'אין להזין קישור בשדה זה',
-fix:'יש לתקן את השדות המסומנים באדום.',net:'לא התקבל אישור מהמערכת. הפרטים נשארו בטופס, ואפשר ללחוץ שוב על שליחה בלי חשש לבקשה כפולה.',rate:'נשלחו יותר מדי בקשות בזמן קצר. אפשר לנסות שוב בעוד שעה.',invalid:'המערכת לא קיבלה את אחד הפרטים. יש לבדוק את השדות ולשלוח שוב.',server:'לא התקבל אישור שהבקשה נשמרה. הפרטים נשארו בטופס, ואפשר ללחוץ שוב על שליחה בלי חשש לבקשה כפולה.',duplicate:'בקשה זהה כבר ממתינה לאישור. מספר האסמכתא שלה: {r}',
+fix:'יש לתקן את השדות המסומנים באדום.',net:'לא התקבל אישור מהמערכת. הפרטים נשארו בטופס, ואפשר ללחוץ שוב על שליחה בלי חשש לבקשה כפולה.',rate:'נשלחו יותר מדי בקשות בזמן קצר. אפשר לנסות שוב בעוד שעה.',invalid:'המערכת לא קיבלה את אחד הפרטים. יש לבדוק את השדות ולשלוח שוב.',server:'לא התקבל אישור שהבקשה נשמרה. הפרטים נשארו בטופס, ואפשר ללחוץ שוב על שליחה בלי חשש לבקשה כפולה.',duplicate:'בקשה זהה כבר ממתינה לאישור סמנכ"לית למינהל. מספר האסמכתא שלה: {r}',
 adminTitle:'ניהול המערכת',password:'סיסמה',login:'כניסה',back:'חזרה לטופס הבקשה',logout:'התנתקות',wait:'רק רגע…',
 initialPw:'המערכת עדיין פועלת עם הסיסמה הראשונית. החלף אותה בתחתית העמוד.',
 approver:'הגורם המאשר',approverText:'בקשות חדשות יישלחו לכתובת הזו לאישור או לדחייה.',aName:'שם',aEmail:'כתובת מייל',
@@ -343,11 +363,11 @@ caution:'The cabin upgrade is on a space-available basis only, subject to EL AL�
 flights:'Flight segments',seg:'Segment',from:'From',to:'To',flight:'Flight number',date:'Date',add:'Add flight segment',remove:'Remove segment',notes:'Additional notes',optional:'(optional)',
 summary:'Request summary',sAmbassador:'Ambassador',sPnr:'Booking reference',sService:'Service',sCoordinator:'Coordinator',sAgent:'Handling agent',empty:'Not filled in',
 notice:'Submitting this request does not mean it is approved. The decision will be emailed to the coordinator.',agree:'The details I have given are correct.',send:'Send request',sending:'Sending your request. Please keep this page open.',
-done:'Request received',doneText:'Your request was saved and passed to the approver for review. It has not been approved yet.',reference:'Reference number',state:'Request status:',pending:'Pending approval',copy:'Copy reference',copied:'Copied',again:'Send another request',
+done:'Request received',doneText:'Your request was saved and passed to the approver for review. It has not been approved yet.',reference:'Reference number',state:'Request status:',pending:'Pending approval by the Deputy Director General for Administration',copy:'Copy reference',copied:'Copied',again:'Send another request',
 mailOk:'A confirmation with the request details was sent to ',mailBad:'Your request was saved, but the confirmation email to {e} was not sent. Please keep the reference number.',apprBad:'Your request was saved, but the notification to the approver was not sent. Please contact Amsalem Tours and quote the reference number.',
 privacy:'Do not enter passport numbers or payment details in this form.',
 e_req:'Required',e_name:'Enter first and last name in English letters',e_pnr:'5 to 8 English letters and digits',e_iata:'3-letter airport code, e.g. TLV',e_same:'Same as the origin',e_flight:'Airline code and number, e.g. LY001',e_date:'Choose a date',e_past:'This date has passed',e_email:'This email address is not valid',e_agree:'Tick the box to send the request',e_service:'Choose the service you need',e_short:'Enter at least 2 characters',e_link:'Links are not allowed in this field',
-fix:'Correct the fields marked in red.',net:'No confirmation was received. Your details are still in the form, and you can press send again without creating a duplicate.',rate:'Too many requests were sent in a short time. Try again in an hour.',invalid:'One of the details was not accepted. Check the fields and send again.',server:'We could not confirm that the request was saved. Your details are still in the form, and you can press send again without creating a duplicate.',duplicate:'An identical request is already pending approval. Its reference number: {r}',
+fix:'Correct the fields marked in red.',net:'No confirmation was received. Your details are still in the form, and you can press send again without creating a duplicate.',rate:'Too many requests were sent in a short time. Try again in an hour.',invalid:'One of the details was not accepted. Check the fields and send again.',server:'We could not confirm that the request was saved. Your details are still in the form, and you can press send again without creating a duplicate.',duplicate:'An identical request is already pending approval by the Deputy Director General for Administration. Its reference number: {r}',
 adminTitle:'System settings',password:'Password',login:'Log in',back:'Back to the request form',logout:'Log out',wait:'One moment…',
 initialPw:'The system is still using the initial password. Change it at the bottom of this page.',
 approver:'Approver',approverText:'New requests are sent to this address for approval or rejection.',aName:'Name',aEmail:'Email address',
@@ -417,7 +437,7 @@ function showErrors(){
 function render(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==='he'?'rtl':'ltr';document.title=t('site');
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
-  $('h1').textContent=t(inAdmin()?'adminTitle':'title');$('intro').textContent=t('intro');$('intro').hidden=inAdmin();
+  $('h1').textContent=t(inAdmin()?'adminTitle':'title');$('intro').textContent=t('intro');$('intro').hidden=inAdmin();$('hero').classList.toggle('short',inAdmin());
   $('lang').textContent=t('other');$('lang').lang=lang==='he'?'en':'he';
   const s=segEls();s.forEach((el,i)=>{el.querySelector('h3').textContent=t('seg')+' '+(i+1);el.querySelector('.remove').hidden=s.length===1});
   $('add').hidden=s.length>=MAX;$('caution').hidden=!isUpgrade();
