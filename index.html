@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>
+/* כתובת ה-Web App הקיימת ב-Google Apps Script. אין כאן סיסמאות או מפתחות, וכל בדיקת הרשאה נעשית בשרת. */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxfXf6zyAUFURvPJn3DkgVSWtCir65qmhDH1GLaCGBydrEbDUfHZ4mwDYlCSg3Wncuh_g/exec";
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f2742">
+<title>פורטל בקשות שירות לשגרירים</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f2742'/%3E%3Cpath d='M7 21h18M11 16h10M14 11h4' stroke='%23c9ab72' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2742;--navy-2:#1b3b5f;--gold:#c9ab72;--gold-ink:#7d6230;
+  --ink:#16283b;--muted:#566779;--line:#d5dde6;--field:#f4f7fa;--err:#a32a22;
+  --serif:"Frank Ruhl Libre","David Libre",David,"Times New Roman",serif;
+  --sans:Assistant,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:28px}
+
+/* header */
+.bar .wrap{display:flex;align-items:center;gap:18px;min-height:76px}
+.bar img{height:44px;max-width:180px;object-fit:contain}
+.site{font:500 19px/1.25 var(--serif);color:var(--navy)}
+.lang{margin-inline-start:auto;flex:none;background:none;border:1px solid var(--line);border-radius:4px;padding:7px 16px;min-height:44px;font-weight:600}
+.lang:hover{border-color:var(--navy)}
+.hero{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
+.hero .wrap{padding-block:46px 44px}
+h1{font:500 clamp(34px,5vw,52px)/1.1 var(--serif);text-wrap:balance}
+.hero p{margin-top:14px;max-width:58ch;color:#d3deea;font-size:18px}
+
+.alert{background:#fff6e2;border-bottom:1px solid #ecd9ab;color:#614707;font-weight:600}
+.alert .wrap{padding-block:12px}
+
+/* layout */
+form{display:grid;grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:auto 1fr;column-gap:56px;padding-block:44px 64px}
+.fields,.confirm{grid-column:1;min-width:0}
+.sheet{grid-column:2;grid-row:1/3;align-self:start;position:sticky;top:24px}
+section+section{margin-top:38px;padding-top:34px;border-top:1px solid var(--line)}
+h2{font:500 26px/1.2 var(--serif);color:var(--navy);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.wide{grid-column:1/-1}
+.field{min-width:0}
+.field label{display:block;font-weight:600;font-size:16px;margin-bottom:6px}
+.opt{font-weight:400;color:var(--muted)}
+.must:after{content:" *";color:var(--err)}
+.legend,.lead{color:var(--muted)}.legend{margin-bottom:22px}.lead{margin:-8px 0 18px}
+
+/* service choice */
+.choices{display:grid;gap:10px}
+.choices label{display:flex;gap:12px;align-items:center;min-height:56px;padding:12px 16px;background:var(--field);border:1px solid #b9c6d3;border-radius:4px;font-weight:600;cursor:pointer}
+.choices label:hover{border-color:#8297ac}
+.choices label:has(:checked){border-color:var(--navy);background:#fff;box-shadow:inset 0 0 0 1px var(--navy)}
+.choices input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--navy)}
+.choices[aria-invalid=true]{background:none!important}.choices[aria-invalid=true] label{border-color:var(--err)}
+.caution{margin-top:18px;padding:18px 20px;background:#fff6e2;border:1px solid #e2c98d;border-inline-start:5px solid var(--gold);border-radius:4px;color:#4f3a06;font-weight:600}
+.caution .check{margin:12px 0 0;color:var(--ink)}
+input:not([type=checkbox],[type=radio]),textarea{width:100%;min-width:0;min-height:50px;background:var(--field);border:1px solid #b9c6d3;border-radius:4px;padding:11px 13px;-webkit-appearance:none;appearance:none}
+input::placeholder{color:#75869a}
+textarea{min-height:104px;resize:vertical;display:block}
+input:not([type=checkbox]):hover,textarea:hover{border-color:#8297ac}
+input:focus,textarea:focus{background:#fff}
+.ltr{direction:ltr;text-align:left}
+[dir=rtl] .ltr{text-align:right}
+.up{text-transform:uppercase}.up::placeholder{text-transform:none}
+[aria-invalid=true]{border-color:var(--err)!important;background:#fdf4f3!important}
+.hint{color:var(--muted);font-size:15px;margin-top:5px}
+.err{color:var(--err);font-size:15px;font-weight:600;margin-top:5px}
+.err:empty{display:none}
+
+/* segments */
+.seg{display:grid;grid-template-columns:1fr 1fr 1.15fr 1.45fr;gap:8px 14px;padding-bottom:22px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.seg-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.seg-head h3{font:600 17px var(--sans)}
+.remove{background:none;border:0;color:var(--err);font-weight:600;min-height:44px;padding:0 6px}
+.remove:hover{text-decoration:underline}
+.add{background:#fff;border:1px solid var(--navy);color:var(--navy);border-radius:4px;font-weight:600;min-height:48px;padding:0 20px}
+.add:hover{background:var(--field)}
+
+/* live request sheet */
+.sheet{background:var(--navy);color:#fff;padding:10px;border-radius:4px}
+.inner{border:1px solid var(--gold);padding:26px 24px 24px}
+.sheet h2{color:var(--gold);font-size:22px;margin-bottom:18px}
+.sheet dt{color:#a9bbce;font-size:15px}
+.sheet dd{font-weight:600;margin-bottom:14px;overflow-wrap:anywhere}
+.sheet .who{font:500 25px/1.2 var(--serif)}
+.sheet .sub{font-weight:400;color:#cfdbe7;font-size:15px}
+.sheet .none{color:#7f96ae;font-weight:400}
+.legs{list-style:none;border-top:1px solid #35506f;margin-top:4px}
+.legs li{padding:16px 0 0}
+.leg{direction:ltr;display:flex;align-items:center;gap:12px;font:500 27px/1 var(--serif)}
+.leg i{flex:1;height:1px;background:var(--gold);position:relative}
+.leg i:after{content:"";position:absolute;right:0;top:-3.5px;border:4px solid transparent;border-left:7px solid var(--gold);border-right:0}
+.leg .none{font-weight:400}
+.leg-meta{display:flex;justify-content:space-between;direction:ltr;color:#cfdbe7;font-size:15px;margin-top:8px;min-height:23px}
+[dir=rtl] .leg,[dir=rtl] .leg-meta{direction:rtl}
+[dir=rtl] .leg i:after{right:auto;left:0;border:4px solid transparent;border-right:7px solid var(--gold);border-left:0}
+
+/* confirm */
+.confirm{margin-top:38px;padding-top:30px;border-top:1px solid var(--line)}
+.notice{max-width:68ch}
+.check{display:flex;gap:12px;align-items:flex-start;margin:20px 0 4px;padding:8px 0;font-weight:600;cursor:pointer}
+.check input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--navy)}
+.send{margin-top:16px;background:var(--navy);color:#fff;border:0;border-radius:4px;font-weight:700;font-size:18px;min-height:56px;padding:0 44px}
+.send:hover{background:var(--navy-2)}
+.send:disabled{opacity:.55;cursor:not-allowed}
+.status{margin-top:16px;font-weight:600;max-width:68ch}
+.status.bad{color:var(--err)}
+.trap{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* receipt */
+.receipt{padding-block:52px 80px;max-width:760px}
+.receipt h2{font-size:34px;margin-bottom:10px}
+.ref{margin:28px 0;padding:22px 0;border-block:1px solid var(--gold);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ref span{display:block;color:var(--muted)}
+.ref b{font:500 clamp(25px,6vw,38px)/1.2 var(--serif);color:var(--navy);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.receipt p+p{margin-top:10px}
+.warn{color:#7a5205;font-weight:600}
+.receipt .add{margin-top:28px}
+.pending{color:#8a4b00}
+
+/* admin */
+.admin{padding-block:44px 64px;max-width:760px}
+.login{display:block;max-width:380px;padding:0}
+.back{color:var(--navy);font-weight:600;display:inline-block;padding:10px 0}
+.login .back{margin-top:14px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}
+#panel form{display:block;padding:0}
+#panel .caution{margin:0 0 30px}
+#panel #passwordForm,#panel>section{margin-top:44px;padding-top:34px;border-top:1px solid var(--line)}
+#settingsForm .send{margin-top:30px}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;max-width:520px;margin-bottom:14px}
+.rec .remove{margin-top:34px}
+.half{max-width:calc(50% - 10px)}
+.status.good{color:#1c6b43}
+.log{list-style:none;margin:0;padding:0}
+.log li{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.log .when{color:var(--muted);font-size:15px}.log .what{font-weight:600}.log .chg{font-size:16px}
+.adminlink{color:#75869a;font-size:13px;letter-spacing:.06em;text-decoration:none;padding:8px 0}
+.adminlink:hover{color:var(--navy);text-decoration:underline}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer .wrap{padding-block:20px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+
+@media(max-width:960px){
+  form{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-block:32px 48px}
+  .sheet{grid-column:1;grid-row:auto;position:static;margin-top:38px}
+  .confirm{border-top:0;margin-top:30px;padding-top:0}
+}
+@media(max-width:620px){
+  .wrap{padding-inline:18px}
+  .bar .wrap{gap:12px;min-height:66px}.bar img{height:34px;max-width:110px}.site{font-size:16px}
+  .hero .wrap{padding-block:32px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .seg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .send{width:100%}.half{max-width:none}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <!-- הלוגו נטען מהקובץ logo.png שנמצא לצד index.html -->
+  <img src="logo.png" alt="" onerror="this.remove()">
+  <div class="site" data-t="site"></div>
+  <button type="button" class="lang" id="lang"></button>
+</div></header>
+<div class="hero"><div class="wrap"><h1 id="h1"></h1><p id="intro"></p></div></div>
+<div class="alert" id="unset" hidden><div class="wrap" data-t="unset"></div></div>
+
+<main class="wrap">
+<div id="portal">
+<form id="form" novalidate>
+  <div class="fields">
+    <p class="legend" data-t="legend"></p>
+    <section>
+      <h2 data-t="secCoordinator"></h2>
+      <div class="grid">
+        <div class="field"><label class="must" for="coordinator" data-t="coordinator"></label><input id="coordinator" maxlength="80" autocomplete="name" aria-required="true"><div class="err" id="coordinator-e"></div></div>
+        <div class="field"><label class="must" for="email" data-t="email"></label><input id="email" type="email" inputmode="email" class="ltr" maxlength="120" autocomplete="email" placeholder="name@example.com" aria-required="true" aria-describedby="email-h"><div class="hint" id="email-h" data-t="emailHint"></div><div class="err" id="email-e"></div></div>
+      </div>
+      <div class="trap" aria-hidden="true"><label>Leave empty<input id="hp_field" tabindex="-1" autocomplete="off"></label></div>
+    </section>
+    <section>
+      <h2 data-t="secBooking"></h2>
+      <div class="grid">
+        <div class="field"><label class="must" for="ambassador" data-t="ambassador"></label><input id="ambassador" class="ltr up" maxlength="80" autocomplete="off" spellcheck="false" aria-required="true" aria-describedby="ambassador-h"><div class="hint" id="ambassador-h" data-t="nameHint"></div><div class="err" id="ambassador-e"></div></div>
+        <div class="field"><label class="must" for="pnr" data-t="pnr"></label><input id="pnr" class="ltr up" maxlength="8" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="ABC123" aria-required="true"><div class="err" id="pnr-e"></div></div>
+        <div class="field"><label class="must" for="agent" data-t="agent"></label><input id="agent" maxlength="80" autocomplete="off" aria-required="true"><div class="err" id="agent-e"></div></div>
+      </div>
+    </section>
+    <section>
+      <h2 id="service-l" class="must" data-t="secService"></h2>
+      <div class="choices" id="service" role="radiogroup" aria-labelledby="service-l" aria-required="true">
+        <label><input type="radio" name="service" value="shalom"><span data-t="shalom"></span></label>
+        <label><input type="radio" name="service" value="upgrade"><span data-t="upgrade"></span></label>
+        <label><input type="radio" name="service" value="both"><span data-t="both"></span></label>
+      </div>
+      <div class="err" id="service-e"></div>
+      <div class="caution" id="caution" hidden>
+        <p id="caution-t" data-t="caution"></p>
+        <label class="check"><input type="checkbox" id="upgradeAck" aria-describedby="caution-t"><span class="must" data-t="upgradeAck"></span></label>
+        <div class="err" id="upgradeAck-e"></div>
+      </div>
+    </section>
+    <section>
+      <h2 data-t="flights"></h2>
+      <div id="segs"></div>
+      <button type="button" class="add" id="add" data-t="add"></button>
+    </section>
+    <section>
+      <div class="field"><label for="notes"><span data-t="notes"></span> <span class="opt" data-t="optional"></span></label><textarea id="notes" maxlength="1000"></textarea></div>
+    </section>
+  </div>
+
+  <aside class="sheet" aria-labelledby="sheet-h"><div class="inner">
+    <h2 id="sheet-h" data-t="summary"></h2>
+    <dl>
+      <dt data-t="sAmbassador"></dt><dd class="who" id="s-ambassador"></dd>
+      <dt data-t="sPnr"></dt><dd id="s-pnr"></dd>
+      <dt data-t="sService"></dt><dd id="s-service"></dd>
+      <dt data-t="sCoordinator"></dt><dd><div id="s-coordinator"></div><div id="s-email" class="sub"></div></dd>
+      <dt data-t="sAgent"></dt><dd id="s-agent"></dd>
+    </dl>
+    <ol class="legs" id="s-legs"></ol>
+  </div></aside>
+
+  <div class="confirm">
+    <p class="notice" data-t="notice"></p>
+    <label class="check"><input type="checkbox" id="agree"><span class="must" data-t="agree"></span></label>
+    <div class="err" id="agree-e"></div>
+    <button class="send" id="send" data-t="send"></button>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+  </div>
+</form>
+
+<div class="receipt" id="receipt" hidden>
+  <h2 id="receipt-h" tabindex="-1" data-t="done"></h2>
+  <p data-t="doneText"></p>
+  <div class="ref"><div><span data-t="reference"></span><b id="ref"></b></div><button type="button" class="add" id="copy" data-t="copy" style="margin:0"></button></div>
+  <p><span data-t="state"></span> <b class="pending" data-t="pending"></b></p>
+  <p id="mailnote"></p>
+  <p id="r-upgrade" data-t="caution"></p>
+  <button type="button" class="add" id="again" data-t="again"></button>
+</div>
+</div>
+
+<div class="admin" id="admin" hidden>
+  <form id="loginForm" class="login" novalidate>
+    <input type="text" name="username" value="ADMIN" autocomplete="username" hidden>
+    <div class="field"><label for="pw" data-t="password"></label><input id="pw" type="password" class="ltr" maxlength="128" autocomplete="current-password"><div class="err" id="pw-e"></div></div>
+    <button class="send" data-t="login"></button>
+    <div class="status" id="loginStatus" role="status" aria-live="polite"></div>
+    <a class="back" href="#" data-t="back"></a>
+  </form>
+
+  <div id="panel" hidden>
+    <div class="tools"><a class="back" href="#" data-t="back"></a><button type="button" class="add" id="logout" data-t="logout"></button></div>
+    <p class="caution" id="initialPw" data-t="initialPw" hidden></p>
+    <form id="settingsForm" novalidate>
+      <section>
+        <h2 data-t="approver"></h2>
+        <p class="lead" data-t="approverText"></p>
+        <div class="grid">
+          <div class="field"><label for="aName" data-t="aName"></label><input id="aName" maxlength="60" autocomplete="off"><div class="err" id="aName-e"></div></div>
+          <div class="field"><label for="aEmail" data-t="aEmail"></label><input id="aEmail" type="email" inputmode="email" class="ltr" maxlength="120" autocomplete="off"><div class="err" id="aEmail-e"></div></div>
+        </div>
+      </section>
+      <section>
+        <h2 data-t="recipients"></h2>
+        <p class="lead" data-t="recipientsText"></p>
+        <div id="recs"></div>
+        <button type="button" class="add" id="addRec" data-t="addRec"></button>
+      </section>
+      <button class="send" id="saveSettings" data-t="saveSettings"></button>
+      <div class="status" id="settingsStatus" role="status" aria-live="polite"></div>
+    </form>
+    <form id="passwordForm" novalidate>
+      <section>
+        <h2 data-t="changePw"></h2>
+        <input type="text" name="username" value="ADMIN" autocomplete="username" hidden>
+        <div class="grid">
+          <div class="field wide half"><label for="cur" data-t="cur"></label><input id="cur" type="password" class="ltr" maxlength="128" autocomplete="current-password"><div class="err" id="cur-e"></div></div>
+          <div class="field"><label for="new1" data-t="new1"></label><input id="new1" type="password" class="ltr" maxlength="128" autocomplete="new-password"><div class="err" id="new1-e"></div></div>
+          <div class="field"><label for="new2" data-t="new2"></label><input id="new2" type="password" class="ltr" maxlength="128" autocomplete="new-password"><div class="err" id="new2-e"></div></div>
+        </div>
+        <button class="add" id="savePw" data-t="savePw" style="margin-top:18px"></button>
+        <div class="status" id="pwStatus" role="status" aria-live="polite"></div>
+      </section>
+    </form>
+    <section>
+      <h2 data-t="log"></h2>
+      <ul class="log" id="log"></ul>
+    </section>
+  </div>
+</div>
+</main>
+<footer><div class="wrap"><span data-t="privacy"></span><a class="adminlink" id="adminlink" href="#admin" dir="ltr">ADMIN</a></div></footer>
+
+<script>
+const T={
+he:{other:'English',site:'פורטל בקשות שירות לשגרירים',title:'בקשת שירות לשגריר',intro:'הגשת בקשה לשירות שלום של אל על ולשדרוג מחלקה על בסיס מקום פנוי. הבקשה תועבר לאישור, וכל עדכון יישלח למתאם במייל.',
+unset:'הטופס עדיין לא מחובר למערכת, ולכן אי אפשר לשלוח בקשות. יש להזין את כתובת Google Apps Script בראש הקובץ index.html.',
+legend:'שדות המסומנים בכוכבית הם שדות חובה.',
+secCoordinator:'פרטי המתאם',coordinator:'שם המתאם',email:'כתובת המייל של המתאם',emailHint:'כל העדכונים על הבקשה יישלחו לכתובת הזו.',
+secBooking:'השגריר וההזמנה',ambassador:'שם השגריר באנגלית, כפי שמופיע בכרטיס',nameHint:'\u2066Nadav Goren\u2069 או \u2066Goren/NadavDror\u2069',pnr:'מספר הזמנה (PNR)',agent:'שם סוכן הנסיעות המטפל',
+secService:'סוג השירות המבוקש',shalom:'מעבר בשירות שלום של אל על',upgrade:'שדרוג מחלקה על בסיס מקום פנוי',both:'מעבר בשירות שלום ושדרוג מחלקה על בסיס מקום פנוי',
+caution:'שדרוג המחלקה הינו על בסיס מקום פנוי בלבד, כפוף למדיניות חברת אל על ולאישורה ואינו מובטח מראש. אישור הבקשה על ידי אמסלם תיירות אינו מהווה אישור סופי של חברת התעופה.',upgradeAck:'קראתי והבנתי את ההבהרה.',
+flights:'מקטעי הטיסה',seg:'מקטע',from:'מוצא',to:'יעד',flight:'מספר טיסה',date:'תאריך',add:'הוספת מקטע טיסה',remove:'הסרת המקטע',notes:'הערות נוספות',optional:'(לא חובה)',
+summary:'סיכום הבקשה',sAmbassador:'שגריר',sPnr:'מספר הזמנה',sService:'סוג השירות',sCoordinator:'מתאם',sAgent:'סוכן מטפל',empty:'טרם מולא',
+notice:'הגשת הבקשה אינה מהווה אישור שלה. ההחלטה תישלח למתאם במייל.',agree:'הפרטים שמסרתי נכונים.',send:'שליחת הבקשה',sending:'הבקשה נשלחת. נא לא לסגור את העמוד.',
+done:'הבקשה התקבלה',doneText:'הבקשה נשמרה והועברה לבחינת הגורם המאשר. היא עדיין לא אושרה.',reference:'מספר אסמכתא',state:'סטטוס הבקשה:',pending:'ממתינה לאישור',copy:'העתקת האסמכתא',copied:'הועתק',again:'הגשת בקשה נוספת',
+mailOk:'אישור קליטה עם פרטי הבקשה נשלח אל ',mailBad:'הבקשה נשמרה, אבל אישור הקליטה לא נשלח אל {e}. יש לשמור את מספר האסמכתא.',apprBad:'הבקשה נשמרה, אבל ההודעה לגורם המאשר לא נשלחה. יש לפנות לאמסלם תיירות ולמסור את מספר האסמכתא.',
+privacy:'אין להזין בטופס מספרי דרכון או פרטי תשלום.',
+e_req:'שדה חובה',e_name:'יש להזין שם פרטי ושם משפחה באנגלית',e_pnr:'5 עד 8 אותיות באנגלית וספרות',e_iata:'קוד שדה תעופה בן 3 אותיות, למשל TLV',e_same:'היעד זהה למוצא',e_flight:'קוד חברה ומספר, למשל LY001',e_date:'יש לבחור תאריך',e_past:'התאריך כבר עבר',e_email:'כתובת המייל אינה תקינה',e_agree:'יש לאשר כדי לשלוח את הבקשה',e_service:'יש לבחור את סוג השירות',e_short:'יש להזין לפחות 2 תווים',e_link:'אין להזין קישור בשדה זה',
+fix:'יש לתקן את השדות המסומנים באדום.',net:'לא התקבל אישור מהמערכת. הפרטים נשארו בטופס, ואפשר ללחוץ שוב על שליחה בלי חשש לבקשה כפולה.',rate:'נשלחו יותר מדי בקשות בזמן קצר. אפשר לנסות שוב בעוד שעה.',invalid:'המערכת לא קיבלה את אחד הפרטים. יש לבדוק את השדות ולשלוח שוב.',server:'לא התקבל אישור שהבקשה נשמרה. הפרטים נשארו בטופס, ואפשר ללחוץ שוב על שליחה בלי חשש לבקשה כפולה.',duplicate:'בקשה זהה כבר ממתינה לאישור. מספר האסמכתא שלה: {r}',
+adminTitle:'ניהול המערכת',password:'סיסמה',login:'כניסה',back:'חזרה לטופס הבקשה',logout:'התנתקות',wait:'רק רגע…',
+initialPw:'המערכת עדיין פועלת עם הסיסמה הראשונית. החלף אותה בתחתית העמוד.',
+approver:'הגורם המאשר',approverText:'בקשות חדשות יישלחו לכתובת הזו לאישור או לדחייה.',aName:'שם',aEmail:'כתובת מייל',
+recipients:'נמענים להמשך טיפול',recipientsText:'יקבלו הודעה אחרי אישור בקשה, עד ארבע כתובות. המתאם מקבל עדכון בנפרד.',rec:'נמען',addRec:'הוספת נמען',removeRec:'הסרה',saveSettings:'שמירת הגדרות',saved:'ההגדרות נשמרו ונכנסו לתוקף.',
+changePw:'החלפת סיסמה',cur:'הסיסמה הנוכחית',new1:'סיסמה חדשה',new2:'הסיסמה החדשה שוב',savePw:'החלפת הסיסמה',pwSaved:'הסיסמה הוחלפה. חיבורים אחרים נותקו.',
+log:'שינויים אחרונים',noLog:'עדיין לא נעשו שינויים.',before:'לפני:',after:'אחרי:',
+e_password:'הסיסמה שגויה',e_dup:'הכתובת כבר מופיעה ברשימה',e_weak:'לפחות 10 תווים, ושונה מהסיסמה הנוכחית',e_match:'הסיסמאות אינן זהות',
+locked:'יותר מדי ניסיונות שגויים. אפשר לנסות שוב בעוד {m} דקות.',expired:'החיבור הסתיים. יש להיכנס שוב.',loggedOut:'התנתקת.',adminNet:'לא התקבלה תשובה מהמערכת. השינויים לא אושרו. נסה שוב.'},
+en:{other:'עברית',site:'Ambassador Service Request Portal',title:'Ambassador service request',intro:'Request the EL AL Shalom Service or a space-available cabin upgrade. The request is sent for approval, and every update is emailed to the coordinator.',
+unset:'This form is not connected yet, so requests cannot be sent. Add the Google Apps Script URL at the top of index.html.',
+legend:'Fields marked with an asterisk are required.',
+secCoordinator:'Coordinator details',coordinator:'Coordinator’s name',email:'Coordinator’s email address',emailHint:'All updates about the request are sent to this address.',
+secBooking:'Ambassador and booking',ambassador:'Ambassador’s name in English, as shown on the ticket',nameHint:'Nadav Goren or Goren/NadavDror',pnr:'Booking reference (PNR)',agent:'Handling travel agent’s name',
+secService:'Service requested',shalom:'EL AL Shalom Service',upgrade:'Cabin upgrade, space available',both:'EL AL Shalom Service and cabin upgrade, space available',
+caution:'The cabin upgrade is on a space-available basis only, subject to EL AL’s policy and approval, and is not guaranteed in advance. Approval of this request by Amsalem Tours is not final approval by the airline.',upgradeAck:'I have read and understood this notice.',
+flights:'Flight segments',seg:'Segment',from:'From',to:'To',flight:'Flight number',date:'Date',add:'Add flight segment',remove:'Remove segment',notes:'Additional notes',optional:'(optional)',
+summary:'Request summary',sAmbassador:'Ambassador',sPnr:'Booking reference',sService:'Service',sCoordinator:'Coordinator',sAgent:'Handling agent',empty:'Not filled in',
+notice:'Submitting this request does not mean it is approved. The decision will be emailed to the coordinator.',agree:'The details I have given are correct.',send:'Send request',sending:'Sending your request. Please keep this page open.',
+done:'Request received',doneText:'Your request was saved and passed to the approver for review. It has not been approved yet.',reference:'Reference number',state:'Request status:',pending:'Pending approval',copy:'Copy reference',copied:'Copied',again:'Send another request',
+mailOk:'A confirmation with the request details was sent to ',mailBad:'Your request was saved, but the confirmation email to {e} was not sent. Please keep the reference number.',apprBad:'Your request was saved, but the notification to the approver was not sent. Please contact Amsalem Tours and quote the reference number.',
+privacy:'Do not enter passport numbers or payment details in this form.',
+e_req:'Required',e_name:'Enter first and last name in English letters',e_pnr:'5 to 8 English letters and digits',e_iata:'3-letter airport code, e.g. TLV',e_same:'Same as the origin',e_flight:'Airline code and number, e.g. LY001',e_date:'Choose a date',e_past:'This date has passed',e_email:'This email address is not valid',e_agree:'Tick the box to send the request',e_service:'Choose the service you need',e_short:'Enter at least 2 characters',e_link:'Links are not allowed in this field',
+fix:'Correct the fields marked in red.',net:'No confirmation was received. Your details are still in the form, and you can press send again without creating a duplicate.',rate:'Too many requests were sent in a short time. Try again in an hour.',invalid:'One of the details was not accepted. Check the fields and send again.',server:'We could not confirm that the request was saved. Your details are still in the form, and you can press send again without creating a duplicate.',duplicate:'An identical request is already pending approval. Its reference number: {r}',
+adminTitle:'System settings',password:'Password',login:'Log in',back:'Back to the request form',logout:'Log out',wait:'One moment…',
+initialPw:'The system is still using the initial password. Change it at the bottom of this page.',
+approver:'Approver',approverText:'New requests are sent to this address for approval or rejection.',aName:'Name',aEmail:'Email address',
+recipients:'Follow-up recipients',recipientsText:'Notified after a request is approved, up to four addresses. The coordinator is updated separately.',rec:'Recipient',addRec:'Add recipient',removeRec:'Remove',saveSettings:'Save settings',saved:'Settings saved and in effect.',
+changePw:'Change password',cur:'Current password',new1:'New password',new2:'New password again',savePw:'Change password',pwSaved:'Password changed. Other sessions were logged out.',
+log:'Recent changes',noLog:'No changes yet.',before:'Before:',after:'After:',
+e_password:'Wrong password',e_dup:'This address is already on the list',e_weak:'At least 10 characters, and different from the current one',e_match:'The passwords do not match',
+locked:'Too many wrong attempts. Try again in {m} minutes.',expired:'Your session has ended. Log in again.',loggedOut:'You are logged out.',adminNet:'No reply from the system. The changes were not confirmed. Try again.'}};
+
+const $=id=>document.getElementById(id), MAX=12;
+let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'he', token=newToken(), lastSent='', n=0, busy=false, result=null, statusKey='', statusArg='';
+const errs={};
+const t=k=>T[lang][k];
+const connected=/^https:\/\/script\.google\.com\/.+\/exec$/.test(SCRIPT_URL.trim());
+function newToken(){const a=new Uint8Array(16);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const segEls=()=>[...document.querySelectorAll('.seg')];
+const val=id=>$(id).value.trim().replace(/\s+/g,' ');
+const person=()=>val('ambassador').toUpperCase().replace(/ *\/ */g,'/');
+const service=()=>(document.querySelector('[name=service]:checked')||{}).value||'';
+const isUpgrade=()=>['upgrade','both'].includes(service());
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=d=>/^\d{4}-\d\d-\d\d$/.test(d)?d.split('-').reverse().join('/'):'';
+const EMAIL=/^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+
+async function api(data){
+  const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),70000);
+  try{
+    // text/plain: Apps Script אינו תומך בבקשת CORS מקדימה
+    const res=await fetch(SCRIPT_URL.trim(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ctl.signal});
+    return await res.json();
+  }finally{clearTimeout(timer)}
+}
+
+/* ---------- טופס הבקשה ---------- */
+function addSeg(focus){
+  const all=segEls(); if(all.length>=MAX)return;
+  const last=all.at(-1), i=++n, el=document.createElement('div');
+  el.className='seg'; el.dataset.i=i;
+  const f=(k,attrs)=>`<div class="field"><label class="must" for="${k}${i}" data-t="${k}"></label><input id="${k}${i}" class="ltr up" autocomplete="off" spellcheck="false" aria-required="true" ${attrs}><div class="err" id="${k}${i}-e"></div></div>`;
+  el.innerHTML=`<div class="seg-head"><h3></h3><button type="button" class="remove" data-t="remove"></button></div>`+
+    f('from','maxlength="3" autocapitalize="characters" placeholder="TLV"')+f('to','maxlength="3" autocapitalize="characters" placeholder="JFK"')+
+    f('flight','maxlength="8" autocapitalize="characters" placeholder="LY001"')+f('date',`type="date" min="${today()}"`);
+  $('segs').append(el);
+  if(last)$('from'+i).value=$('to'+last.dataset.i).value;
+  el.querySelector('.remove').onclick=()=>{['from','to','flight','date'].forEach(k=>delete errs[k+i]);el.remove();render();$('add').focus()};
+  render(); if(focus)$((last&&$('from'+i).value?'to':'from')+i).focus();
+}
+function segData(){return segEls().map(el=>{const i=el.dataset.i,g=k=>$(k+i).value.trim().toUpperCase();return{i,from:g('from'),to:g('to'),flight:g('flight').replace(/\s/g,''),date:$('date'+i).value}})}
+
+function put(el,v){el.textContent=v||t('empty');el.classList.toggle('none',!v)}
+function summary(){
+  const latin=(id,v)=>{put($(id),v);$(id).dir=v?'ltr':'';$(id).style.textAlign=v&&lang==='he'?'right':''};
+  latin('s-ambassador',person());latin('s-pnr',val('pnr').toUpperCase());latin('s-email',val('email'));$('s-email').hidden=!val('email');
+  put($('s-coordinator'),val('coordinator'));put($('s-agent'),val('agent'));put($('s-service'),service()&&t(service()));
+  $('s-legs').replaceChildren(...segData().map(s=>{
+    const li=document.createElement('li');
+    li.innerHTML='<div class="leg"><span></span><i></i><span></span></div><div class="leg-meta"><span></span><span></span></div>';
+    const [a,b,c,d]=li.querySelectorAll('span');
+    a.textContent=s.from||'– – –';a.classList.toggle('none',!s.from);b.textContent=s.to||'– – –';b.classList.toggle('none',!s.to);
+    c.textContent=s.flight;d.textContent=fmt(s.date);return li}));
+}
+function showErrors(){
+  document.querySelectorAll('.err').forEach(e=>{const id=e.id.slice(0,-2),k=errs[id],inp=$(id),hint=$(id+'-h');e.textContent=k?t(k):'';
+    k?inp.setAttribute('aria-invalid','true'):inp.removeAttribute('aria-invalid');
+    const by=[hint&&hint.id,k&&e.id,id==='upgradeAck'&&'caution-t'].filter(Boolean).join(' ');by?inp.setAttribute('aria-describedby',by):inp.removeAttribute('aria-describedby')});
+}
+function render(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='he'?'rtl':'ltr';document.title=t('site');
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  $('h1').textContent=t(inAdmin()?'adminTitle':'title');$('intro').textContent=t('intro');$('intro').hidden=inAdmin();
+  $('lang').textContent=t('other');$('lang').lang=lang==='he'?'en':'he';
+  const s=segEls();s.forEach((el,i)=>{el.querySelector('h3').textContent=t('seg')+' '+(i+1);el.querySelector('.remove').hidden=s.length===1});
+  $('add').hidden=s.length>=MAX;$('caution').hidden=!isUpgrade();
+  showErrors();
+  const st=$('status');st.replaceChildren();st.classList.toggle('bad',!!statusKey&&statusKey!=='sending');
+  if(statusKey){const [a,b]=t(statusKey).split('{r}');st.append(a);if(b!=null){const x=document.createElement('bdi');x.textContent=statusArg;st.append(x,b)}}
+  $('unset').hidden=connected;$('send').disabled=!connected||busy;
+  if(result){const m=$('mailnote');m.replaceChildren();m.className='';$('r-upgrade').hidden=!result.upgrade;
+    const bdi=document.createElement('bdi');bdi.textContent=result.email;
+    if(!result.approverMail){m.className='warn';m.textContent=t('apprBad')}
+    else if(result.ackMail)m.append(t('mailOk'),bdi);
+    else{m.className='warn';const[a,b]=t('mailBad').split('{e}');m.append(a,bdi,b)}}
+  renderAdmin();summary();
+}
+function check(id){
+  const e=$(id); if(!e)return; const k=id.replace(/\d+$/,''), i=id.slice(k.length), v=(e.value||'').trim(); let r='';
+  if(k==='agree'||k==='upgradeAck')r=e.checked?'':'e_agree';
+  else if(k==='service')r=service()?'':'e_service';
+  else if(!v)r=k==='date'?'e_date':'e_req';
+  else if((k==='coordinator'||k==='agent')&&v.length<2)r='e_short';
+  else if((k==='coordinator'||k==='agent')&&/https?:|www\./i.test(v))r='e_link';
+  else if(k==='ambassador'&&!/^[A-Za-z][A-Za-z.'’-]*(( +| *\/ *)[A-Za-z.'’-]+)+$/.test(v))r='e_name';
+  else if(k==='pnr'&&!/^[A-Za-z0-9]{5,8}$/.test(v))r='e_pnr';
+  else if((k==='from'||k==='to')&&!/^[A-Za-z]{3}$/.test(v))r='e_iata';
+  else if(k==='to'&&v.toUpperCase()===$('from'+i).value.trim().toUpperCase())r='e_same';
+  else if(k==='flight'&&!/^([A-Za-z][A-Za-z0-9]|[0-9][A-Za-z])\s?\d{1,4}[A-Za-z]?$/.test(v))r='e_flight';
+  else if(k==='date'&&v<today())r='e_past';
+  else if(k==='email'&&!EMAIL.test(v))r='e_email';
+  if(r)errs[id]=r;else delete errs[id]; return !r;
+}
+const ids=()=>['coordinator','email','ambassador','pnr','agent','service',...(isUpgrade()?['upgradeAck']:[]),...segEls().flatMap(s=>['from','to','flight','date'].map(k=>k+s.dataset.i)),'agree'];
+
+$('form').addEventListener('input',e=>{
+  const id=e.target.name==='service'?'service':e.target.id;
+  if(id==='service'&&!isUpgrade()){$('upgradeAck').checked=false;delete errs.upgradeAck}
+  if(errs[id])check(id);
+  if(statusKey==='fix'&&!Object.keys(errs).length||statusKey==='duplicate')statusKey='';
+  render()});
+$('form').addEventListener('focusout',e=>{const id=e.target.id;if(e.target.type!=='checkbox'&&ids().includes(id)&&e.target.value.trim()){check(id);
+  const m=id.match(/^from(\d+)$/);if(m&&$('to'+m[1]).value)check('to'+m[1]);showErrors()}});
+$('form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.preventDefault()});
+$('add').onclick=()=>addSeg(true);
+$('lang').onclick=()=>{lang=lang==='he'?'en':'he';render()};
+
+$('form').onsubmit=async e=>{
+  e.preventDefault(); if(busy||!connected)return;
+  const bad=ids().filter(id=>!check(id));
+  if(bad.length){statusKey='fix';render();(bad[0]==='service'?document.querySelector('[name=service]'):$(bad[0])).focus();return}
+  const data={lang,coordinator:val('coordinator'),email:val('email'),ambassador:person(),pnr:val('pnr').toUpperCase(),agent:val('agent'),service:service(),upgradeAck:$('upgradeAck').checked,
+    segments:segData().map(({i,...s})=>s),notes:$('notes').value.trim(),agree:true,website:$('hp_field').value};
+  // ניסיון חוזר עם אותם פרטים שומר על אותו מזהה. שינוי בפרטים הוא בקשה חדשה
+  const now=JSON.stringify(data);if(lastSent&&now!==lastSent)token=newToken();lastSent=now;
+  busy=true;statusKey='sending';render();
+  try{
+    const out=await api({action:'submit',token,...data});
+    if(out.ok&&out.reference){result={...out,email:data.email,upgrade:isUpgrade()};statusKey='';$('ref').textContent=out.reference;$('form').hidden=true;$('receipt').hidden=false}
+    else{statusKey=['rate','invalid','duplicate'].includes(out.error)?out.error:'server';statusArg=out.reference||''}
+  }catch(_){statusKey='net'}
+  busy=false;render();
+  if(result){scrollTo(0,0);$('receipt-h').focus({preventScroll:true})}
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(result.reference);$('copy').textContent=t('copied');setTimeout(()=>$('copy').textContent=t('copy'),1800)}catch(_){getSelection().selectAllChildren($('ref'))}};
+$('again').onclick=()=>{const keep=['coordinator','email','agent'].map(id=>[id,$(id).value]);$('form').reset();keep.forEach(([id,v])=>$(id).value=v);
+  $('segs').replaceChildren();Object.keys(errs).forEach(k=>delete errs[k]);token=newToken();lastSent='';result=null;$('receipt').hidden=true;$('form').hidden=false;addSeg();scrollTo(0,0);$('ambassador').focus({preventScroll:true})};
+
+/* ---------- ADMIN ----------
+   הסיסמה נשלחת לשרת לבדיקה ואינה נשמרת כאן. אסימון החיבור נשמר בזיכרון העמוד בלבד, ורענון מנתק. */
+let session='', admin=null, adminBusy=false;
+const note={};   // הודעות: loginStatus, settingsStatus, pwStatus
+const inAdmin=()=>location.hash==='#admin';
+const recIds=()=>[...document.querySelectorAll('#recs input')].map(x=>x.id);
+const recValues=()=>recIds().map(id=>$(id).value.trim());
+
+function drawRecipients(list){
+  recIds().forEach(id=>delete errs[id]);
+  $('recs').replaceChildren(...list.map((v,i)=>{
+    const d=document.createElement('div');d.className='rec';
+    d.innerHTML=`<div class="field"><label for="r${i}"></label><input id="r${i}" type="email" inputmode="email" class="ltr" maxlength="120" autocomplete="off"><div class="err" id="r${i}-e"></div></div><button type="button" class="remove"></button>`;
+    d.querySelector('input').value=v;
+    d.querySelector('button').onclick=()=>{const l=recValues();l.splice(i,1);drawRecipients(l);delete note.settingsStatus;render();$('addRec').focus()};
+    return d}));
+}
+function renderAdmin(){
+  $('portal').hidden=inAdmin();$('admin').hidden=!inAdmin();$('adminlink').hidden=inAdmin();
+  $('loginForm').hidden=!!session;$('panel').hidden=!session;
+  const recs=[...document.querySelectorAll('.rec')];
+  recs.forEach((d,i)=>{d.querySelector('label').textContent=t('rec')+' '+(i+1);const b=d.querySelector('button');b.textContent=t('removeRec');b.setAttribute('aria-label',t('removeRec')+' '+t('rec')+' '+(i+1));b.hidden=recs.length===1});
+  $('addRec').hidden=!admin||recs.length>=admin.max;
+  ['loginStatus','settingsStatus','pwStatus'].forEach(id=>{const m=note[id];$(id).textContent=m?t(m.k).replace('{m}',m.m||''):'';$(id).className='status'+(m&&m.bad?' bad':m&&m.good?' good':'')});
+  document.querySelectorAll('#admin .send,#savePw,#logout').forEach(b=>b.disabled=adminBusy||!connected);
+  if(!admin)return;
+  $('initialPw').hidden=!admin.initialPassword;
+  $('log').replaceChildren(...(admin.log.length?admin.log:[null]).map(x=>{const li=document.createElement('li');
+    if(!x){li.textContent=t('noLog');return li}
+    const line=(cls,...p)=>{const d=document.createElement('div');d.className=cls;p.forEach(y=>{const b=document.createElement('bdi');b.textContent=y;d.append(b,' ')});li.append(d)};
+    line('when',x.at);line('what',x.action);if(x.before)line('chg',t('before'),x.before);if(x.after)line('chg',t('after'),x.after);return li}));
+}
+function openPanel(data){admin=data;$('aName').value=data.approver.name;$('aEmail').value=data.approver.email;drawRecipients(data.recipients)}
+function closePanel(k){session='';admin=null;['aName','aEmail','cur','new1','new2','pw'].forEach(id=>{$(id).value='';delete errs[id]});$('recs').replaceChildren();
+  delete note.settingsStatus;delete note.pwStatus;note.loginStatus={k,bad:k==='expired'}}
+async function adminCall(where,data,done){
+  if(adminBusy)return;adminBusy=true;note[where]={k:'wait'};render();
+  try{
+    const out=await api({...data,session});
+    delete note[where];
+    if(out.ok)done(out);
+    else if(out.error==='auth')closePanel('expired');
+    else if(out.error==='locked')note[where]={k:'locked',m:out.minutes,bad:1};
+    else if(out.error==='password')errs.pw='e_password';
+    else if(out.error==='current')errs.cur='e_password';
+    else if(out.error==='weak')errs.new1='e_weak';
+    else note[where]={k:out.error==='invalid'?'fix':'adminNet',bad:1};
+  }catch(_){note[where]={k:'adminNet',bad:1}}
+  adminBusy=false;render();
+}
+$('loginForm').onsubmit=async e=>{e.preventDefault();const password=$('pw').value;delete errs.pw;if(!password){errs.pw='e_req';render();return}
+  await adminCall('loginStatus',{action:'admin.login',password},out=>{session=out.session;$('pw').value='';openPanel(out.data)});
+  if(session)scrollTo(0,0);else{$('pw').focus();$('pw').select()}};
+$('settingsForm').onsubmit=e=>{e.preventDefault();
+  const name=val('aName'),mail=val('aEmail'),list=recValues();
+  ['aName','aEmail',...recIds()].forEach(id=>delete errs[id]);
+  if(name.length<2)errs.aName=name?'e_short':'e_req';if(!EMAIL.test(mail))errs.aEmail=mail?'e_email':'e_req';
+  list.forEach((v,i)=>{if(!v)errs['r'+i]='e_req';else if(!EMAIL.test(v))errs['r'+i]='e_email';else if(list.findIndex(x=>x.toLowerCase()===v.toLowerCase())<i)errs['r'+i]='e_dup'});
+  const bad=['aName','aEmail',...recIds()].find(id=>errs[id]);
+  if(bad){note.settingsStatus={k:'fix',bad:1};render();$(bad).focus();return}
+  adminCall('settingsStatus',{action:'admin.save',approver:{name,email:mail},recipients:list},out=>{openPanel(out.data);note.settingsStatus={k:'saved',good:1}})};
+$('passwordForm').onsubmit=e=>{e.preventDefault();const c=$('cur').value,a=$('new1').value,b=$('new2').value;
+  ['cur','new1','new2'].forEach(id=>delete errs[id]);
+  if(!c)errs.cur='e_req';if(a.length<10||a===c)errs.new1='e_weak';else if(a!==b)errs.new2='e_match';
+  const bad=['cur','new1','new2'].find(id=>errs[id]);if(bad){delete note.pwStatus;render();$(bad).focus();return}
+  adminCall('pwStatus',{action:'admin.password',current:c,password:a},out=>{session=out.session;admin.initialPassword=out.data.initialPassword;admin.log=out.data.log;$('passwordForm').reset();note.pwStatus={k:'pwSaved',good:1}})};
+$('addRec').onclick=()=>{const l=recValues();if(l.length>=admin.max)return;drawRecipients([...l,'']);delete note.settingsStatus;render();$('r'+l.length).focus()};
+$('logout').onclick=()=>adminCall('settingsStatus',{action:'admin.logout'},()=>closePanel('loggedOut'));
+$('admin').addEventListener('input',e=>{delete errs[e.target.id];if(e.target.closest('#settingsForm'))delete note.settingsStatus;render()});
+addEventListener('hashchange',()=>{render();scrollTo(0,0);if(inAdmin()&&!session)$('pw').focus()});
+addSeg();
+</script>
+</body>
+</html>
